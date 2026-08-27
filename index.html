@@ -5,53 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href='styles.css' rel='stylesheet'>
     <link href="main.js" rel="script">
-    <title>Patryk's Portfolio Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>PM Portfolio Website</title>
+    <link rel="icon" type="image/jpeg" href="./resources/images/website-icon.jpeg">
 </head>
 <body>
 
     <!-- Header Section -->
     <header>
-        <h1>Welcome to my Portfolio!</h1>
+        <h1>PORTFOLIO WEBSITE</h1>
+        <img src="./resources/images/lake-background-for-website copy 6.jpg" alt="Header Background Image">
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Me</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#about-me">ABOUT ME</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a class="name">PATRYK MAJEWSKI</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
             </ul>
         </nav>
+        <a href="#about-me" class="hero-arrow" aria-label="Scroll down">
+        <span class="arrow arrow-one"></span>
+        <span class="arrow arrow-two"></span>
+        </a>
     </header>
 
     <!-- Main Section -->
     <main>
-        <div id="about-me">
-            <h2>About Me</h2>
-            <p>Hello! My name is Patryk, and I am a passionate web developer. I enjoy creating beautiful and functional websites that provide great user experiences. In my free time, I like to explore new technologies and improve my coding skills.</p>
-            <p>Feel free to browse through my projects and get in touch if you have any questions or opportunities!</p>
-        </div>
-        <div id="projects">
-            <h2>My Projects</h2>
-            <details>
-            <summary>More details</summary>
-                <a href="">Project 1</a>
-                <p>This content appears below when you click the summary.</p>
-            </details>
-            <a href="">Project 1</a>
-            <a href="">Project 2</a>
-            <a href="">Project 3</a>
-        </div>
-        <div id="skills">
-            <h2>My Skills</h2>
-            <img >
-        </div>
-        <div id="contact">
-            <h2>Contact</h2>
-        </div>
+
+        <!-- About Me -->
+        <section id="about-me">
+            <div class="framer">
+                <h2>About Me</h2>
+                <p>Hello! My name is Patryk, and I am a passionate web developer. I enjoy creating beautiful and functional websites that provide great user experiences. In my free time, I like to explore new technologies and improve my coding skills.</p>
+                <p>Feel free to browse through my projects and get in touch if you have any questions or opportunities!</p>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="framer">
+                <h2>My Projects</h2>
+                <details>
+                <summary>Project 1: Greatness Club Bialystok</summary>
+                    <a target="_blank" href="https://github.com/majewski0007-cloud/greatness-club-bialystok">Link to this project on GitHub</a>
+                </details>
+                <details>
+                <summary>Project 2: A Better World</summary>
+                    <a target="_blank" href="https://github.com/majewski0007-cloud/a-better-world">Link to this project on GitHub</a>
+                </details>
+                <details>
+                <summary>Project 3: JS Credit Card Validator</summary>
+                    <a target="_blank" href="https://github.com/majewski0007-cloud/credit-card-checker">Link to this project on GitHub</a>
+                </details>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills"> 
+            <div class="framer">
+                <h2>My Skills</h2>
+                <div class="skills-logos">
+                    <img src="resources/images/icons8-html-5-50.png" alt="HTML Logo">
+                    <p>HTML 5</p>
+                    <img src="resources/images/icons8-css3-50.png" alt="CSS Logo" id="css-logo">
+                    <p>CSS3</p>
+                    <img src="resources/images/icons8-javascript-50.png" alt="JavaScript Logo">
+                    <p>JavaScript</p>
+                    <img src="resources/images/icons8-github-logo-50.png" alt="GitHub Logo">
+                    <p>GitHub</p>
+                    <img src="resources/images/icons8-chrome-48.png" alt="Chrome Logo">
+                    <p>Chrome DevTools</p>
+                    <img src="resources/images/icons8-git-50.png" alt="Git Logo">
+                    <p>Git</p>
+                    <img src="resources/images/icons8-bash-48.png" alt="Bash Logo">
+                    <p>Bash</p>
+                    <img src="resources/images/icons8-visual-studio-code-48.png" alt="Visual Studio Code Logo">
+                    <p>VS Code</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="framer">
+                <h2>Contact</h2>
+                <p>If you would like to get in touch with me, please feel free to reach out via email or connect with me on LinkedIn. I am always open to discussing new projects, opportunities, or collaborations.</p>
+                <p>Email: majewski0007@gmail.com</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer Section -->
     <footer>
-
+        <h2>PATRYK MAJEWSKI</h2>
+        <h3>Credits</h3>
+        <!-- <a target="_blank" href="https://icons8.com/icon/23028/html-5">Html 5</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/38272/css3">CSS3</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/39854/javascript">JavaScript</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/62856/github">github logo</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/eOYkTi1yzXmG/chrome">Chrome</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/iI08w0cRNQvK/git">Git</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/cM8GpTJ5H3wF/console">Bash</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+        <a target="_blank" href="https://icons8.com/icon/8808/linkedin">LinkedIn</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a> 
+        <a target="_blank" href="https://icons8.com/icon/9t5UEEYXq0ZS/visual-studio-code-2019">visual studio code</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a> -->
+        
+        <p>Icons by <a target="_blank" href="https://icons8.com/">Icons8</a></p>
+        <p>Header image by <a target="_blank" href="https://www.pexels.com/">Pexels</a></p>
+        <a class="linkedin-logo" target="_blank" href="https://www.linkedin.com/in/patryk-majewski-7293292b1?utm_source=share_via&utm_content=profile&utm_medium=member_ios"><img src="./resources/images/icons8-linkedin-50.png" alt="LinkedIn Logo"></a>
+        <p>&copy; 2026 Patryk Majewski. All rights reserved.</p>
     </footer>
 </body>
 </html>

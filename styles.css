@@ -9,42 +9,287 @@ body {
     font-size: 16px;
     font-family: sans-serif;
     margin: 0;
+    scroll-behavior: smooth;
 }
 
 body {
-    max-width: 900px;
-    margin: 0 auto;
-}
+    background-color: #15161f;
+    color: white;
+} 
+
 
 /* Header Styling */
 header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #f2f2f2;
-    padding: 0.5rem;
-    
+    position: relative;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
 }
 
+header img {
+    position: absolute;
+    /* top: 0;
+    left: 50%;
+    transform: translateX(-50%); */ /* This centers the image horizontally when the screen size shrinks. */
 
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 0.8rem;
-    padding: 0;
+    display: block;
+    width: 100%;
+    min-width: 900px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.9;
+}
+
+/* Fade effect for the header image. */
+header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 35%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0),
+      rgba(0, 0, 0, 0.85)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+header h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
     margin: 0;
+    z-index: 2;
+
+    font-family: "Times New Roman", serif;
+    font-size: clamp(2.5rem, 8vw, 7.4rem);
+    text-align: center;
+    color: rgb(255, 255, 255);
+    mix-blend-mode: difference;
+
+}
+
+/* Nav bar */
+
+nav {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%; /* moves the left edge of the nav to the center. */
+    transform: translateX(-50%); /* moves the nav back by half of its own width. */
+    width: 100%;
+    z-index: 3;
+}
+
+header nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 3.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
 }
 
 nav a {
+    color: white;
     text-decoration: none;
-    color: black;
-    padding: 0.5rem;
+    font-weight: normal;
+    font-family: sans-serif;
+    letter-spacing: 0.1rem;
 }
+
+nav .name {
+    font-family: serif;
+    color: white;
+    letter-spacing: 0.1rem;
+    font-size: 1.2rem;
+}
+
+/* Arrows */
+
+.hero-arrow {
+  position: absolute; /* Lets me place the arrow exactly inside the header. */
+  left: 50%; /* Moves the arrow wrapper to the horizontal middle. */
+  bottom: 46px; /* Places it 38px above the bottom of the header. */
+  width: 24px;
+  height: 38px; /* width and height give the arrow group an area to live inside. */
+  transform: translateX(-50%); /* perfectly centers it. Without this, its left edge would be centered, not the whole arrow. */
+  z-index: 10; /* keeps it above the background image. */
+}
+
+.hero-arrow .arrow {
+  position: absolute; /* lets each arrow be placed separately inside .hero-arrow */
+  left: 50%; /* puts each arrow in the horizontal center of the wrapper. */
+  width: 18px;
+  height: 18px; /* creates the square area used to form the arrow. */
+  border-right: 4px solid white;
+  border-bottom: 4px solid white; /* These two borders draw the chevron, they make an L shape.*/
+  border-radius: 2px; /* slightly rounds the ends. */
+  transform: translateX(-50%) rotate(45deg); /* Then this: rotate(45deg) rotates it, so it becomes a downward arrow.*/
+  opacity: 0; /* makes the arrows invisible at the start. */
+
+  animation: arrowSequence 2.2s ease-in-out infinite; /* This runs the animation called arrowSequence. 2.2s means one full cycle takes 2.2 seconds. ease-in-out makes the movement smooth. infinite makes it repeat forever. */
+}
+
+.hero-arrow .arrow-one {
+  top: 0;  /* The first arrow starts at the top of the wrapper. */
+}
+
+.hero-arrow .arrow-two {
+  top: 14px;  /* The second arrow starts 14px below the first arrow. */
+  animation-delay: 0.45s;  /* means the second arrow starts its animation slightly later. That creates the “first arrow, then second arrow” effect. */
+}
+
+/* This defines the animation. */
+@keyframes arrowSequence { 
+  0% {
+    transform: translateX(-50%) translateY(0) rotate(45deg);
+    opacity: 0; 
+  }  /* At the start, the arrow is invisible and has not moved down yet. */
+
+  12% {
+    opacity: 1;
+  }  /* The arrow fades in. */
+
+  28% {
+    transform: translateX(-50%) translateY(6px) rotate(45deg);
+    opacity: 1;
+  }  /* The arrow has now moved down 6px and is fully visible. */
+
+  55% {
+    transform: translateX(-50%) translateY(6px) rotate(45deg);
+    opacity: 1;
+  }  /* The arrow stays still for a moment. */
+
+  75% {
+    transform: translateX(-50%) translateY(6px) rotate(45deg);
+    opacity: 0;
+  }  /* The arrow fades out while staying in the moved-down position. */
+
+  100% {
+    transform: translateX(-50%) translateY(6px) rotate(45deg);
+    opacity: 0;
+  }  /* It stays invisible until the animation restarts. */
+}
+
+@media only screen and (max-width: 680px) {
+  nav {
+    visibility: hidden; /* Hides the nav bar on smaller screens. */
+  }
+
+  nav .name {
+    visibility: visible; /* Keeps the name visible. */
+    white-space: nowrap;
+  }
+}
+
 
 /* Main Section Styling */
 main {
-    
+    max-width: 900px;
+    margin: 0 auto;
     padding: 1rem;
 }
 
+.framer {
+    border: 1px solid #767575;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 22px;
+    background-color: #1c1e27;
+    box-shadow: 0 2px 16px rgba(238, 238, 238, 0.342);
+}
+
+#about-me {
+    margin-top: 4rem;
+}
+
+#projects summary {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+#projects details {
+    margin-bottom: 0.5rem;
+}
+
+#projects a {
+    color: #00bfff;
+}
+
+#skills .skills-logos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skills-logos #css-logo {
+  width: 3.7rem;
+}
+
+@media only screen and (max-width: 768px) {
+    #skills .skills-logos {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 /* Footer Styling */
+
+footer {
+    border-top: 1px solid #767575;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    padding: 1rem;
+    /* align-items: center; */
+}
+
+footer h2 {
+    margin-top: 1rem;
+    font-family: "Times New Roman", serif;
+    letter-spacing: 0.2rem;
+    font-weight: normal;
+    grid-column: 1;
+}
+
+footer h3 {
+  grid-column: 1;
+}
+
+footer a {
+  color: #00bfff;
+}
+
+footer p {
+  margin: 0.5rem 0;
+  grid-column: 1;
+}
+
+footer .linkedin-logo {
+  display: block;
+  grid-column: 3;
+  justify-self: end;
+  align-self: center;
+  padding-right: 1rem;
+}
+
+@media only screen and (max-width: 768px) {
+    footer {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    footer .linkedin-logo {
+        justify-self: center;
+        padding-right: 0;
+    }
+}
