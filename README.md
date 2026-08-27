@@ -25,4 +25,4 @@ Simple portfolio website to showcase my aspirations, projects, and skills.
 
 ## Live Demo
 
-[View project]([https://your-demo-link.com](https://majewski0007-cloud.github.io/portfolio-website/))
+[View project]([https://majewski0007-cloud.github.io/portfolio-website/])
